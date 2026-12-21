@@ -12,9 +12,9 @@ html {
   display: flex;
   justify-content: center;
   align-items: center;
-  inline-size: 1200px;
-  block-size: 100%;
-  margin: auto;
+  min-inline-size: 100%;
+  min-block-size: 100%;
+  margin: 0;
   color: #fff;
   font-family: 'Fira Sans Condensed', sans-serif;
   font-size: 18px;
@@ -58,9 +58,11 @@ ol {
   align-items: flex-end;
   gap: 30px;
   inline-size: 1140px;
+  margin: 0 auto;
 }
 
 .result {
+  flex-shrink: 0;
   inline-size: 711px;
 }
 
@@ -103,13 +105,14 @@ ol {
   cursor: pointer;
 }
 
-.search-form__label:focus {
-  outline: none;
-}
-
 .search-form__label:has(:focus-visible) {
   outline: 1px solid #fff;
   outline-offset: 1px;
+}
+
+.search-form__label:hover .search-form__label-text {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .search-form__textfield {
@@ -153,11 +156,6 @@ ol {
   inline-size: 15px;
   block-size: 15px;
   background-color: #fff;
-}
-
-.search-form__label:hover {
-  text-decoration: underline;
-  text-underline-offset: 3px;
 }
 
 .button {
@@ -243,7 +241,8 @@ ol {
   background-color: #545050;
 }
 
-.content__card-link:hover {
+.content__card-link:hover .content__video-card-title,
+.content__card-link:hover .content__video-card-description {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -261,6 +260,7 @@ ol {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
+  gap: 8px;
 }
 
 .content__video-card-description-container {
@@ -291,7 +291,8 @@ ol {
 }
 
 .content__video-card-thumbnail {
-  min-inline-size: 150px;
+  flex-shrink: 0;
+  inline-size: 150px;
   block-size: 103px;
   object-fit: cover;
   object-position: center;
