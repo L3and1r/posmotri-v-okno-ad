@@ -65,7 +65,6 @@ ol {
 }
 
 .result__video-container {
-  position: relative;
   inline-size: 100%;
   block-size: 386px;
   margin-block-end: 16px;
@@ -142,17 +141,18 @@ ol {
 }
 
 .search-form__pseudo-checkbox {
-  position: relative;
-  display: inline-block;
+  display: flex;
+  justify-content: center;
+  align-items: center;
   inline-size: 19px;
   block-size: 19px;
   border: 1px solid #fff;
 }
 
-.search-form__checkbox:checked + .search-form__pseudo-checkbox::after {
+.search-form__checkbox:checked + .search-form__pseudo-checkbox::before {
   content: '';
-  position: absolute;
-  inset: 1px;
+  inline-size: 15px;
+  block-size: 15px;
   background-color: #fff;
 }
 
@@ -219,7 +219,6 @@ ol {
 }
 
 .content__list-container {
-  position: relative;
   display: flex;
   flex-direction: column;
   gap: 30px;
